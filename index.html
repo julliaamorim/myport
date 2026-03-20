@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jullia Amorim | Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon: #39ff14;
+      --neon-dim: #1aff0066;
+      --neon-glow: 0 0 8px #39ff14, 0 0 20px #39ff1466;
+      --bg: #080808;
+      --bg2: #0f0f0f;
+      --card: #111111;
+      --border: #1f1f1f;
+      --text: #e8e8e8;
+      --muted: #666;
+      --white: #ffffff;
+    }
+    [data-theme="light"] {
+      --bg: #f0f0f0;
+      --bg2: #e8e8e8;
+      --card: #ffffff;
+      --border: #cccccc;
+      --text: #111111;
+      --muted: #555;
+      --white: #111;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Mono', monospace;
+      overflow-x: hidden;
+      transition: background 0.4s, color 0.4s;
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--neon); }
+    .nav-logo span { color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--neon); }
+    .theme-toggle { background: none; border: 1px solid var(--border); cursor: pointer; width: 38px; height: 22px; border-radius: 11px; position: relative; transition: border-color 0.3s; }
+    .theme-toggle:hover { border-color: var(--neon); }
+    .toggle-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--neon); position: absolute; top: 3px; left: 3px; transition: transform 0.3s; box-shadow: var(--neon-glow); }
+    [data-theme="light"] .toggle-dot { transform: translateX(16px); }
+
+    #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 4rem; position: relative; overflow: hidden; }
+    .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; opacity: 0.3; }
+    .hero-glow { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, #39ff1415 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
+    .hero-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--neon); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s 0.2s forwards; }
+    .hero-tag::before { content: '// '; color: var(--muted); }
+    .hero-name { font-family: 'Syne', sans-serif; font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; color: var(--white); opacity: 0; animation: fadeUp 0.6s 0.35s forwards; }
+    .hero-name .neon-line { color: var(--neon); display: block; }
+    .hero-desc { margin-top: 2rem; font-size: 0.88rem; line-height: 1.8; color: var(--muted); max-width: 460px; opacity: 0; animation: fadeUp 0.6s 0.5s forwards; }
+    .hero-desc strong { color: var(--neon); font-weight: 400; }
+    .hero-cta { margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.6s 0.65s forwards; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.8rem; font-family: 'Space Mono', monospace; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 2px; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: var(--neon); color: #000; border: 1px solid var(--neon); font-weight: 700; }
+    .btn-primary:hover { box-shadow: var(--neon-glow); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--neon); border: 1px solid var(--neon); }
+    .btn-ghost:hover { background: var(--neon-dim); box-shadow: var(--neon-glow); transform: translateY(-2px); }
+    .hero-scroll { position: absolute; bottom: 2.5rem; left: 4rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 0.8rem; }
+    .hero-scroll::before { content: ''; width: 40px; height: 1px; background: var(--neon); }
+
+    section { padding: 7rem 4rem; position: relative; }
+    .section-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--neon); margin-bottom: 0.6rem; }
+    .section-label::before { content: '// '; color: var(--muted); }
+    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; color: var(--white); margin-bottom: 3.5rem; line-height: 1.1; }
+
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-text p { font-size: 0.9rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.2rem; }
+    .about-text p strong { color: var(--neon); font-weight: 400; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); padding: 1.5rem; border-radius: 4px; transition: border-color 0.3s; }
+    .stat-card:hover { border-color: var(--neon); }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--neon); display: block; }
+    .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 0.3rem; }
+
+    #skills { background: var(--bg); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+    .skill-item { background: var(--card); border: 1px solid var(--border); padding: 1.5rem 1.2rem; border-radius: 4px; text-align: center; transition: all 0.3s; cursor: default; }
+    .skill-item:hover { border-color: var(--neon); transform: translateY(-4px); box-shadow: 0 8px 30px #39ff1415; }
+    .skill-icon { font-size: 2rem; margin-bottom: 0.7rem; display: block; }
+    .skill-name { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); }
+    .skill-bar { height: 2px; background: var(--border); border-radius: 2px; margin-top: 0.8rem; overflow: hidden; }
+    .skill-fill { height: 100%; background: var(--neon); border-radius: 2px; box-shadow: var(--neon-glow); transform: scaleX(0); transform-origin: left; transition: transform 1s ease; }
+    .skill-item.animated .skill-fill { transform: scaleX(1); }
+
+    #projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 1.8rem; transition: all 0.3s; position: relative; overflow: hidden; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--neon); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+    .project-card:hover { border-color: #2a2a2a; transform: translateY(-4px); box-shadow: 0 12px 40px #00000066; }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+    .project-icon { font-size: 1.5rem; }
+    .project-links { display: flex; gap: 0.5rem; }
+    .project-link { display: inline-flex; align-items: center; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 3px; justify-content: center; color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: all 0.2s; }
+    .project-link:hover { border-color: var(--neon); color: var(--neon); }
+    .project-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+    .project-desc { font-size: 0.82rem; line-height: 1.7; color: var(--muted); margin-bottom: 1.2rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { font-size: 0.68rem; letter-spacing: 0.08em; padding: 0.25rem 0.7rem; border: 1px solid var(--neon-dim); border-radius: 2px; color: var(--neon); text-transform: uppercase; }
+    .project-stars { font-size: 0.75rem; color: var(--muted); margin-top: 1rem; }
+    .project-stars span { color: var(--neon); }
+    .loading-repos { grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--muted); font-size: 0.85rem; }
+    .loading-dot { display: inline-block; width: 8px; height: 8px; background: var(--neon); border-radius: 50%; margin: 0 3px; animation: bounce 1s infinite; }
+    .loading-dot:nth-child(2) { animation-delay: 0.15s; }
+    .loading-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(-6px); opacity: 1; } }
+
+    #contact { background: var(--bg); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-info p { font-size: 0.88rem; line-height: 1.8; color: var(--muted); margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--card); border: 1px solid var(--border); border-radius: 4px; text-decoration: none; color: var(--text); transition: all 0.2s; }
+    .contact-item:hover { border-color: var(--neon); color: var(--neon); transform: translateX(4px); }
+    .contact-item-icon { font-size: 1.2rem; }
+    .contact-item-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .contact-item-value { font-size: 0.85rem; margin-top: 0.1rem; }
+    .contact-form-side { background: var(--card); border: 1px solid var(--border); padding: 2rem; border-radius: 4px; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .form-group input, .form-group textarea { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; padding: 0.75rem 1rem; color: var(--text); font-family: 'Space Mono', monospace; font-size: 0.82rem; outline: none; transition: border-color 0.2s; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--neon); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { width: 100%; padding: 0.9rem; background: var(--neon); color: #000; border: none; border-radius: 3px; font-family: 'Space Mono', monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+    .form-submit:hover { box-shadow: var(--neon-glow); transform: translateY(-2px); }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--muted); }
+    footer a { color: var(--neon); text-decoration: none; }
+
+    .whatsapp-btn { position: fixed; bottom: 2rem; right: 2rem; z-index: 200; background: #25d366; color: #fff; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 20px #25d36666; transition: all 0.3s; animation: pulse-wa 2s infinite; }
+    .whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 30px #25d36688; }
+    .whatsapp-tooltip { position: absolute; right: 70px; background: #000; color: #fff; padding: 0.4rem 0.8rem; border-radius: 3px; font-size: 0.72rem; white-space: nowrap; opacity: 0; transition: opacity 0.2s; pointer-events: none; font-family: 'Space Mono', monospace; }
+    .whatsapp-btn:hover .whatsapp-tooltip { opacity: 1; }
+    @keyframes pulse-wa { 0%, 100% { box-shadow: 0 4px 20px #25d36666; } 50% { box-shadow: 0 4px 30px #25d366aa; } }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* TABLET */
+    @media (max-width: 1024px) {
+      nav { padding: 1.2rem 2rem; }
+      section { padding: 6rem 2rem; }
+      #hero { padding: 0 2rem; }
+      .about-grid { gap: 3rem; }
+      .contact-grid { gap: 3rem; }
+      footer { padding: 2rem; }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 0.8rem; }
+      .nav-links a { display: none; }
+      .nav-links a[href="#contact"] { display: inline; }
+      section { padding: 5rem 1.2rem; }
+      #hero { padding: 0 1.2rem; min-height: 100svh; }
+      .hero-tag { font-size: 0.65rem; }
+      .hero-desc { font-size: 0.82rem; }
+      .hero-cta { flex-direction: column; align-items: flex-start; }
+      .btn { width: 100%; justify-content: center; }
+      .hero-scroll { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .stat-card { padding: 1rem; }
+      .stat-num { font-size: 1.8rem; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+      .skill-item { padding: 1.2rem 0.8rem; }
+      .skill-icon { font-size: 1.6rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-form-side { padding: 1.5rem; }
+      footer { flex-direction: column; gap: 0.8rem; text-align: center; padding: 1.5rem 1.2rem; }
+      .whatsapp-btn { bottom: 1.2rem; right: 1.2rem; width: 52px; height: 52px; }
+      .section-title { margin-bottom: 2rem; }
+    }
+
+    /* SMALL MOBILE */
+    @media (max-width: 380px) {
+      .hero-name { font-size: 2.8rem; }
+      .nav-logo { font-size: 0.95rem; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">jullia<span>.dev</span></div>
+    <div class="nav-links">
+      <a href="#about">sobre</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projetos</a>
+      <a href="#contact">contato</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">
+        <div class="toggle-dot"></div>
+      </button>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <p class="hero-tag"> Desenvolvedora Full Stack</p>
+    <h1 class="hero-name">
+      Jullia
+      <span class="neon-line">Amorim</span>
+    </h1>
+    <p class="hero-desc">
+      Construindo experiências web com <strong>JavaScript</strong>, <strong>React</strong> e muito código limpo.
+      Do front ao back — transformando ideias em produtos reais.
+    </p>
+    <div class="hero-cta">
+      <a href="curriculo-jullia-amorim.pdf" download="Curriculo-Jullia-Amorim.pdf" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4v-2h14v2H5z"/></svg>
+        Baixar Currículo
+      </a>
+      <a href="https://github.com/julliaamorim" target="_blank" class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+    <div class="hero-scroll">scroll para explorar</div>
+  </section>
+
+  <section id="about">
+    <div class="reveal">
+      <p class="section-label">sobre mim</p>
+      <h2 class="section-title">Quem sou eu</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>Sou <strong>Jullia Amorim</strong>, desenvolvedora Full Stack apaixonada por criar soluções web elegantes e funcionais. Minha experiência inclui desenvolvimento de aplicações web e scripts personalizados.</p>
+        <p>Trabalho com <strong>HTML, CSS, JavaScript</strong> e <strong>React</strong> — criando interfaces que conectam design com performance. Cada projeto é uma oportunidade de transformar código em experiência.</p>
+        <p>Sempre em constante evolução através de comunidades de desenvolvimento e projetos open source.</p>
+        <div style="margin-top: 2rem;">
+          <a href="https://github.com/julliaamorim" target="_blank" class="btn btn-ghost" style="font-size:0.72rem;">Ver GitHub →</a>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card"><span class="stat-num">4+</span><span class="stat-label">Anos Desenvolvendo</span></div>
+        <div class="stat-card"><span class="stat-num">6+</span><span class="stat-label">Tecnologias</span></div>
+        <div class="stat-card"><span class="stat-num">FS</span><span class="stat-label">Full Stack Dev</span></div>
+        <div class="stat-card"><span class="stat-num">∞</span><span class="stat-label">Vontade de Aprender</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="reveal">
+      <p class="section-label">tecnologias</p>
+      <h2 class="section-title">Stack de trabalho</h2>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-item"><span class="skill-icon">🌐</span><div class="skill-name">HTML5</div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><span class="skill-icon">🎨</span><div class="skill-name">CSS3</div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-icon">⚡</span><div class="skill-name">JavaScript</div><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span class="skill-icon">⚛️</span><div class="skill-name">React</div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-item"><span class="skill-icon">🔷</span><div class="skill-name">TypeScript</div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><span class="skill-icon">🔗</span><div class="skill-name">APIs REST</div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span class="skill-icon">🔧</span><div class="skill-name">VS Code</div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+      <div class="skill-item"><span class="skill-icon">📦</span><div class="skill-name">Git / GitHub</div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="reveal">
+      <p class="section-label">portfólio</p>
+      <h2 class="section-title">Projetos do GitHub</h2>
+    </div>
+    <div class="projects-grid" id="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🛒</span>
+          <div class="project-links">
+            <a href="https://github.com/julliaamorim/byte-store" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Byte Store</div>
+        <p class="project-desc">Loja virtual de produtos tech com interface moderna, catálogo de produtos e experiência de compra fluida.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🎮</span>
+          <div class="project-links">
+            <a href="https://github.com/julliaamorim/gta" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">GTA</div>
+        <p class="project-desc">Página temática inspirada no universo GTA, com design imersivo e elementos visuais do jogo.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🍄</span>
+          <div class="project-links">
+            <a href="https://github.com/julliaamorim/super-mario" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Super Mario</div>
+        <p class="project-desc">Recriação da clássica página temática do Super Mario com visual nostálgico e interativo.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🔐</span>
+          <div class="project-links">
+            <a href="https://github.com/julliaamorim/login-code-learn" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Login Code Learn</div>
+        <p class="project-desc">Tela de login estilizada para plataforma de aprendizado de programação, com design limpo e moderno.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">⬛</span>
+          <div class="project-links">
+            <a href="https://github.com/julliaamorim/bento-grid-main" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Bento Grid</div>
+        <p class="project-desc">Layout moderno em estilo Bento Grid, com organização criativa de cards e design responsivo.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🐦</span>
+          <div class="project-links">
+            <a href="https://github.com/julliaamorim/x-devs" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">X Devs</div>
+        <p class="project-desc">Clone da interface do X-MEN voltado para a comunidade dev, com feed e perfis de desenvolvedores.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🎧</span>
+          <div class="project-links">
+            <a href="https://github.com/julliaamorim/fone-de-ouvido" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Fone de Ouvido</div>
+        <p class="project-desc">Landing page de produto para fones de ouvido, com visual atraente, animações e foco em conversão.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">🦸</span>
+          <div class="project-links">
+            <a href="https://github.com/julliaamorim/projeto-marvel" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Projeto Marvel</div>
+        <p class="project-desc">Site temático do universo Marvel com listagem de personagens consumindo a API da Marvel.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">API</span><span class="tag">JavaScript</span></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <span class="project-icon">📚</span>
+          <div class="project-links">
+            <a href="https://github.com/julliaamorim/sugest-o-apps-educacionais" target="_blank" class="project-link" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name">Sugestão Apps Educacionais</div>
+        <p class="project-desc">Plataforma de sugestão e curadoria de aplicativos educacionais para facilitar o aprendizado.</p>
+        <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="reveal">
+      <p class="section-label">contato</p>
+      <h2 class="section-title">Vamos trabalhar juntos?</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <p>Aberta a novos projetos, oportunidades e colaborações. Manda uma mensagem e vamos construir algo incrível juntos.</p>
+        <div class="contact-links">
+          <a href="mailto:julliaamorim.dev@gmail.com" class="contact-item">
+            <span class="contact-item-icon">📧</span>
+            <div><div class="contact-item-label">Email</div><div class="contact-item-value">julliaamorim.dev@gmail.com</div></div>
+          </a>
+          <a href="https://wa.me/5575999198824" target="_blank" class="contact-item">
+            <span class="contact-item-icon">💬</span>
+            <div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value">+55 75 99919-8824</div></div>
+          </a>
+          <a href="https://github.com/julliaamorim" target="_blank" class="contact-item">
+            <span class="contact-item-icon">🐙</span>
+            <div><div class="contact-item-label">GitHub</div><div class="contact-item-value">github.com/julliaamorim</div></div>
+          </a>
+          <a href="#" class="contact-item">
+            <span class="contact-item-icon">🌐</span>
+            <div><div class="contact-item-label">Website / Portfólio</div><div class="contact-item-value">julliaamorim.dev</div></div>
+          </a>
+          <a href="curriculo-jullia-amorim.pdf" download="Curriculo-Jullia-Amorim.pdf" class="contact-item" style="border-color: var(--neon); color: var(--neon);">
+            <span class="contact-item-icon">📄</span>
+            <div><div class="contact-item-label">Currículo</div><div class="contact-item-value">Baixar PDF →</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-side">
+        <div class="form-group">
+          <label>Seu nome</label>
+          <input type="text" id="fname" placeholder="Como posso te chamar?" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="seu@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea id="fmsg" placeholder="Conte sobre o seu projeto..."></textarea>
+        </div>
+        <button class="form-submit" onclick="sendWhatsApp()">Enviar via WhatsApp →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>2026 <a href="#">Jullia Amorim</a> — Full Stack Developer</div>
+    <div>Feito com 💚 e muito JavaScript</div>
+  </footer>
+
+  <a href="https://wa.me/5575999198824" target="_blank" class="whatsapp-btn">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="whatsapp-tooltip">Fale comigo!</span>
+  </a>
+
+  <script>
+    function toggleTheme() {
+      var html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    function sendWhatsApp() {
+      var name = document.getElementById('fname').value || 'visitante';
+      var msg = document.getElementById('fmsg').value || 'Olá, vim pelo portfólio!';
+      var text = encodeURIComponent('Olá Jullia! Sou ' + name + '.\n' + msg);
+      window.open('https://wa.me/5575999198824?text=' + text, '_blank');
+    }
+
+    var reveals = document.querySelectorAll('.reveal');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(function(el) { observer.observe(el); });
+
+    var skillObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) e.target.querySelectorAll('.skill-item').forEach(function(s) { s.classList.add('animated'); });
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.skills-grid').forEach(function(el) { skillObserver.observe(el); });
+
+  </script>
+</body>
+</html>
